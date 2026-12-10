@@ -1,0 +1,82 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Patient Management</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+<div class="main-content">
+
+    <div class="dashboard-header">
+        <h1>Patient Management</h1>
+
+        <a href="{% url 'patient_add' %}" class="add-button">
+            + Add Patient
+        </a>
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p class="success-message">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    <section class="table-section">
+
+        <table>
+
+         <thead>
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Age</th>
+        <th>Gender</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Disease / Cause</th>
+        <th>Diagnosis Date</th>
+        <th>Actions</th>
+    </tr>
+</thead>
+
+           <tbody>
+    {% for patient in patients %}
+    <tr>
+        <td>{{ patient.id }}</td>
+        <td>{{ patient.name }}</td>
+        <td>{{ patient.age }}</td>
+        <td>{{ patient.gender }}</td>
+        <td>{{ patient.email }}</td>
+        <td>{{ patient.phone }}</td>
+        <td>{{ patient.disease|default:"Not specified" }}</td>
+        <td>{{ patient.diagnosis_date|default:"Not specified" }}</td>
+        <td>
+            <a href="{% url 'patient_edit' patient.id %}">Edit</a>
+            <a href="{% url 'patient_delete' patient.id %}">Delete</a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="9">No patients found.</td>
+    </tr>
+    {% endfor %}
+</tbody>
+
+        </table>
+
+    </section>
+
+    <br>
+
+    <a href="{% url 'dashboard' %}">← Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>

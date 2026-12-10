@@ -1,0 +1,180 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Hospital Admin Dashboard</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+<div class="admin-layout">
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <h2>Care Hospital</h2>
+
+        <p class="sidebar-subtitle">ADMIN PANEL</p>
+
+        <nav>
+            <a href="{% url 'dashboard' %}" class="active">Dashboard</a>
+            <a href="{% url 'patient_list' %}">Patients</a>
+            <a href="{% url 'doctor_list' %}">Doctors</a>
+           <a href="{% url 'department_list' %}">Departments</a>
+            <a href="{% url 'appointment_list' %}">Appointments</a>
+           <a href="{% url 'prescription_list' %}">Prescriptions</a>
+            <a href="{% url 'billing_list' %}">Billing</a>
+            <a href="{% url 'staff_list' %}">Staff</a>
+        </nav>
+
+        <form method="POST" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="logout-button">
+                Logout
+            </button>
+        </form>
+
+    </aside>
+
+
+    <!-- Main Content -->
+
+    <main class="main-content">
+
+        <header class="dashboard-header">
+
+            <div>
+                <h1>Dashboard Overview</h1>
+                <p>Welcome back, {{ request.user.username }}</p>
+            </div>
+
+            <div class="admin-profile">
+                <span>Administrator</span>
+            </div>
+
+        </header>
+
+
+        <!-- Statistics Cards -->
+
+        
+<div class="dashboard-cards">
+
+    <div class="stat-card blue">
+        <h3>Total Patients</h3>
+        <h2>{{ total_patients }}</h2>
+    </div>
+
+    <div class="stat-card green">
+        <h3>Total Doctors</h3>
+        <h2>{{ total_doctors }}</h2>
+    </div>
+
+    <div class="stat-card orange">
+        <h3>Departments</h3>
+        <h2>{{ total_departments }}</h2>
+    </div>
+
+    <div class="stat-card purple">
+        <h3>Appointments</h3>
+        <h2>{{ total_appointments }}</h2>
+    </div>
+
+    <div class="stat-card blue">
+        <h3>Prescriptions</h3>
+        <h2>{{ total_prescriptions }}</h2>
+    </div>
+
+    <div class="stat-card green">
+        <h3>Billing Records</h3>
+        <h2>{{ total_billings }}</h2>
+    </div>
+
+    <div class="stat-card orange">
+        <h3>Hospital Staff</h3>
+        <h2>{{ total_staff }}</h2>
+    </div>
+
+    <div class="stat-card purple">
+        <h3>Paid Revenue</h3>
+        <h2>₹{{ total_revenue }}</h2>
+    </div>
+
+</div>
+
+
+<div class="table-section">
+
+    <h2>Pending Payments</h2>
+
+    <h3>{{ pending_payments }}</h3>
+
+    <p>Number of unpaid billing records</p>
+
+</div>
+
+
+        <!-- Recent Appointments -->
+
+        <section class="table-section">
+
+            <h2>Recent Appointments</h2>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Patient</th>
+                        <th>Doctor</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for appointment in recent_appointments %}
+
+                    <tr>
+                        <td>{{ appointment.patient.name }}</td>
+                        <td>{{ appointment.doctor.name }}</td>
+                        <td>{{ appointment.appointment_date }}</td>
+                        <td>{{ appointment.appointment_time }}</td>
+                        <td>{{ appointment.status }}</td>
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="5">
+                            No appointments available.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+
+
+</body>
+</html>

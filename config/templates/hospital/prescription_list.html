@@ -1,0 +1,127 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prescription Management</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+<div class="admin-layout">
+
+    <div class="sidebar">
+
+        <h2>Care Hospital</h2>
+        <p class="sidebar-subtitle">ADMIN PANEL</p>
+
+        <a href="{% url 'dashboard' %}">Dashboard</a>
+        <a href="{% url 'patient_list' %}">Patients</a>
+        <a href="{% url 'doctor_list' %}">Doctors</a>
+        <a href="{% url 'department_list' %}">Departments</a>
+        <a href="{% url 'appointment_list' %}">Appointments</a>
+        <a href="{% url 'prescription_list' %}">Prescriptions</a>
+
+        <a href="#">Billing</a>
+        <a href="#">Staff</a>
+
+        <form method="POST" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="logout-button">Logout</button>
+        </form>
+
+    </div>
+
+    <div class="main-content">
+
+        <div class="dashboard-header">
+            <h1>Prescription Management</h1>
+            <p>Manage patient prescriptions</p>
+        </div>
+
+        <a href="{% url 'prescription_add' %}" class="add-button">
+            + Add Prescription
+        </a>
+
+        {% if messages %}
+            {% for message in messages %}
+                <p class="success-message">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+
+        <div class="table-section">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Patient</th>
+                        <th>Doctor</th>
+                        <th>Medicines</th>
+                        <th>Instructions</th>
+                        <th>Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for prescription in prescriptions %}
+
+                    <tr>
+                        <td>{{ prescription.id }}</td>
+
+                        <td>
+                            {{ prescription.appointment.patient.name }}
+                        </td>
+
+                        <td>
+                            {{ prescription.appointment.doctor.name }}
+                        </td>
+
+                        <td>{{ prescription.medicines|truncatechars:40 }}</td>
+
+                        <td>{{ prescription.instructions|truncatechars:40 }}</td>
+
+                        <td>{{ prescription.prescribed_date|date:"d-m-Y" }}</td>
+
+                        <td>
+                            <a href="{% url 'prescription_edit' prescription.id %}">
+                                Edit
+                            </a>
+
+                            |
+
+                            <a href="{% url 'prescription_delete' prescription.id %}"
+                               class="delete-button">
+                                Delete
+                            </a>
+                        </td>
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="7">No prescriptions found.</td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

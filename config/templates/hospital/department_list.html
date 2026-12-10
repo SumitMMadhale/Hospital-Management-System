@@ -1,0 +1,118 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Department Management</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+<div class="admin-layout">
+
+    <aside class="sidebar">
+
+        <h2>Care Hospital</h2>
+
+        <p class="sidebar-subtitle">ADMIN PANEL</p>
+
+        <nav>
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a href="{% url 'patient_list' %}">Patients</a>
+            <a href="{% url 'doctor_list' %}">Doctors</a>
+            <a href="{% url 'department_list' %}" class="active">Departments</a>
+            <a href="#">Appointments</a>
+            <a href="#">Prescriptions</a>
+            <a href="#">Billing</a>
+            <a href="#">Staff</a>
+        </nav>
+
+        <form method="POST" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="logout-button">
+                Logout
+            </button>
+        </form>
+
+    </aside>
+
+    <main class="main-content">
+
+        <div class="dashboard-header">
+
+            <h1>Department Management</h1>
+
+            <a href="{% url 'department_add' %}" class="add-button">
+                + Add Department
+            </a>
+
+        </div>
+
+        {% if messages %}
+            {% for message in messages %}
+                <p class="success-message">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+
+        <section class="table-section">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Department Name</th>
+                        <th>Description</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for department in departments %}
+
+                    <tr>
+                        <td>{{ department.id }}</td>
+                        <td>{{ department.name }}</td>
+                        <td>{{ department.description|default:"Not specified" }}</td>
+
+                        <td>
+                            <a href="{% url 'department_edit' department.id %}">
+                                Edit
+                            </a>
+
+                            |
+
+                            <a href="{% url 'department_delete' department.id %}">
+                                Delete
+                            </a>
+                        </td>
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="4">No departments found.</td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

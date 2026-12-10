@@ -1,0 +1,77 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Department Form</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+<div class="admin-layout">
+
+    <aside class="sidebar">
+
+        <h2>Care Hospital</h2>
+
+        <p class="sidebar-subtitle">ADMIN PANEL</p>
+
+        <nav>
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a href="{% url 'patient_list' %}">Patients</a>
+            <a href="{% url 'doctor_list' %}">Doctors</a>
+            <a href="{% url 'department_list' %}" class="active">Departments</a>
+            <a href="#">Appointments</a>
+            <a href="#">Prescriptions</a>
+            <a href="#">Billing</a>
+            <a href="#">Staff</a>
+        </nav>
+
+        <form method="POST" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="logout-button">
+                Logout
+            </button>
+        </form>
+
+    </aside>
+
+    <main class="main-content">
+
+        <div class="dashboard-header">
+            <h1>Department Registration</h1>
+        </div>
+
+        <section class="form-container">
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                {{ form.as_p }}
+
+                <button type="submit" class="add-button">
+                    Save Department
+                </button>
+
+                <a href="{% url 'department_list' %}">
+                    Cancel
+                </a>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>
